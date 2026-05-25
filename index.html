@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="description" content="NutriZone — Herbalife International India Associate Price List Generator by Kshitij Dwivedi">
+<title>NutriZone · Herbalife Price List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+
+<style>
+/* ─── DESIGN TOKENS ─── */
+:root {
+  --forest:       #1a472a;
+  --forest-mid:   #2d6a4f;
+  --forest-light: #52b788;
+  --mint:         #d8f3dc;
+  --mint-soft:    #f0fdf4;
+  --amber:        #b45309;
+  --amber-light:  #fef3c7;
+  --danger:       #dc2626;
+  --danger-light: #fee2e2;
+
+  --bg:           #f8faf8;
+  --bg-card:      #ffffff;
+  --bg-soft:      #f1f5f1;
+  --border:       #e2ede5;
+  --border-mid:   #cdddd2;
+
+  --text-1:       #111c14;
+  --text-2:       #496052;
+  --text-3:       #7a9788;
+
+  --shadow-sm:    0 1px 3px rgba(26,71,42,0.07), 0 1px 2px rgba(26,71,42,0.05);
+  --shadow-md:    0 4px 12px rgba(26,71,42,0.10), 0 2px 4px rgba(26,71,42,0.06);
+  --shadow-lg:    0 12px 32px rgba(26,71,42,0.13), 0 4px 8px rgba(26,71,42,0.07);
+
+  --radius-sm:    6px;
+  --radius-md:    10px;
+  --radius-lg:    14px;
+  --radius-xl:    20px;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'DM Mono', 'Courier New', monospace;
+
+  --header-h:     136px;
+  --tab-h:        56px;
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--text-1); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+button { font-family: inherit; }
+select, input { font-family: inherit; }
+a { color: inherit; }
+
+/* ─── APP SHELL ─── */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ─── HEADER ─── */
+.header {
+  background: linear-gradient(150deg, #0f2d1a 0%, #1a472a 45%, #1e5732 75%, #16401f 100%);
+  padding: 1.5rem 1.5rem 1.25rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 120% 80% at 70% -20%, rgba(111,207,151,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 60% at -10% 110%, rgba(111,207,151,0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+.header::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='52' height='52' viewBox='0 0 52 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M26 1L51 14.5V37.5L26 51L1 37.5V14.5L26 1z' fill='none' stroke='rgba(255,255,255,0.025)' stroke-width='0.5'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.header-inner { position: relative; z-index: 1; }
+.header-eyebrow {
+  font-size: 10px; letter-spacing: 3.5px; font-weight: 500;
+  color: rgba(255,255,255,0.48); text-transform: uppercase; margin-bottom: 6px;
+}
+.header-logo {
+  font-family: var(--font-display); font-size: clamp(26px, 5vw, 34px);
+  font-weight: 700; color: #fff; letter-spacing: -0.5px; line-height: 1;
+}
+.header-logo em { color: var(--forest-light); font-style: normal; }
+.header-sub {
+  font-size: 11.5px; color: rgba(255,255,255,0.5); margin-top: 5px;
+  letter-spacing: 0.8px; font-weight: 300;
+}
+.header-credit {
+  margin-top: 10px;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px; padding: 3px 10px 3px 8px;
+}
+.header-credit-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--forest-light); }
+.header-credit-text { font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.3px; }
+.header-credit-name { font-size: 10px; color: rgba(255,255,255,0.75); font-weight: 500; letter-spacing: 0.3px; }
+
+/* ─── TABS ─── */
+.tabs {
+  background: var(--bg-card); border-bottom: 1px solid var(--border);
+  display: flex; position: sticky; top: 0; z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+.tab {
+  flex: 1; height: var(--tab-h); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px;
+  font-size: 12px; font-weight: 500; color: var(--text-3);
+  cursor: pointer; background: none; border: none;
+  border-bottom: 2.5px solid transparent;
+  transition: color 0.18s, border-color 0.18s, background 0.18s;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+.tab i { font-size: 18px; }
+.tab:hover { background: var(--mint-soft); color: var(--forest-mid); }
+.tab.active { color: var(--forest); border-bottom-color: var(--forest); font-weight: 600; background: var(--mint-soft); }
+.tab-badge {
+  position: absolute; top: 9px; right: calc(50% - 16px);
+  min-width: 18px; height: 18px; border-radius: 9px; padding: 0 5px;
+  background: var(--forest); color: #fff; font-size: 10px; font-weight: 600;
+  display: none; align-items: center; justify-content: center; line-height: 1;
+}
+.tab-badge.visible { display: flex; }
+
+/* ─── SECTIONS ─── */
+.section { display: none; flex-direction: column; flex: 1; }
+.section.active { display: flex; }
+
+/* ─── CONTROLS ─── */
+.ctrl {
+  background: var(--bg-card); border-bottom: 1px solid var(--border);
+  padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end;
+  position: sticky; top: var(--tab-h); z-index: 80;
+}
+.cg { display: flex; flex-direction: column; gap: 4px; }
+.cg label {
+  font-size: 10px; font-weight: 600; color: var(--text-2);
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.cg select, .cg input {
+  height: 38px; border: 1.5px solid var(--border); border-radius: var(--radius-md);
+  padding: 0 12px; font-size: 13.5px; color: var(--text-1);
+  background: var(--bg-card); min-width: 0;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a9788' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+  padding-right: 30px;
+}
+.cg input { background-image: none; padding-right: 12px; }
+.cg select:focus, .cg input:focus {
+  outline: none; border-color: var(--forest-mid);
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.12);
+}
+.cg-desig { flex: 1 1 200px; }
+.cg-srch  { flex: 1 1 180px; }
+.cg-cat   { flex: 1 1 170px; }
+
+.tog {
+  height: 38px; padding: 0 14px; border-radius: var(--radius-md);
+  border: 1.5px solid var(--border); background: var(--bg-card);
+  color: var(--text-2); font-size: 12.5px; font-weight: 500; cursor: pointer;
+  display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  transition: all 0.18s; flex-shrink: 0;
+}
+.tog:hover { border-color: var(--forest-light); color: var(--forest); }
+.tog.on { background: var(--forest); color: #fff; border-color: var(--forest); }
+.tog-pip { width: 8px; height: 8px; border-radius: 50%; background: var(--border-mid); transition: background 0.18s; }
+.tog.on .tog-pip { background: var(--forest-light); }
+
+/* ─── MAIN CONTENT ─── */
+.main { padding: 16px; flex: 1; }
+
+/* ─── EMPTY STATES ─── */
+.empty-state {
+  text-align: center; padding: 4rem 1.5rem; color: var(--text-3);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.empty-icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--mint); display: flex; align-items: center; justify-content: center;
+  margin-bottom: 4px;
+}
+.empty-icon i { font-size: 28px; color: var(--forest-mid); }
+.empty-title { font-size: 16px; font-weight: 600; color: var(--text-1); }
+.empty-sub { font-size: 13px; max-width: 260px; line-height: 1.5; }
+
+/* ─── CATEGORY HEADER ─── */
+.cat-block { margin-bottom: 2rem; }
+.cat-hdr {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 10px; padding: 0 2px;
+}
+.cat-icon {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--forest-mid), var(--forest-light));
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.cat-icon i { font-size: 13px; color: #fff; }
+.cat-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--text-2); white-space: nowrap;
+}
+.cat-line { flex: 1; height: 1px; background: var(--border); }
+.cat-cnt {
+  font-size: 11px; color: var(--text-3); background: var(--bg-soft);
+  padding: 2px 8px; border-radius: 20px; border: 1px solid var(--border);
+  font-weight: 500; flex-shrink: 0;
+}
+
+/* ─── PRODUCT LIST ─── */
+.prod-list { display: flex; flex-direction: column; gap: 8px; }
+.prod-row {
+  background: var(--bg-card); border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg); padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+  cursor: default;
+}
+.prod-row:hover { border-color: var(--border-mid); box-shadow: var(--shadow-sm); }
+.prod-row.in-cart { border-color: var(--forest-light); background: #f7fdf9; }
+
+.prod-info { flex: 1; min-width: 0; }
+.prod-name { font-size: 13.5px; font-weight: 500; color: var(--text-1); line-height: 1.35; }
+.prod-meta { display: flex; gap: 5px; margin-top: 5px; flex-wrap: wrap; align-items: center; }
+
+.badge {
+  font-size: 10px; padding: 2px 7px; border-radius: 20px;
+  font-weight: 600; letter-spacing: 0.2px; flex-shrink: 0;
+}
+.badge-code   { color: var(--text-2); background: var(--bg-soft); border: 1px solid var(--border); font-family: var(--font-mono); }
+.badge-vp     { color: #065f46; background: #d1fae5; }
+.badge-save   { color: #065f46; background: #a7f3d0; }
+.badge-cart   { color: var(--forest); background: var(--mint); }
+
+.prod-prices  { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+.my-price     { font-size: 16px; font-weight: 700; color: var(--forest); font-variant-numeric: tabular-nums; }
+.cust-price   { font-size: 11px; color: var(--amber); font-weight: 500; }
+.mrp-price    { font-size: 11px; color: var(--text-3); text-decoration: line-through; font-variant-numeric: tabular-nums; }
+
+/* ─── QTY + ADD ─── */
+.qty-add-group { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.qty-spin {
+  display: flex; align-items: center; gap: 0;
+  border: 1.5px solid var(--border); border-radius: var(--radius-md);
+  overflow: hidden; background: var(--bg-soft);
+}
+.spin-btn {
+  width: 30px; height: 30px; border: none; background: none;
+  color: var(--text-2); font-size: 17px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.12s, color 0.12s;
+}
+.spin-btn:hover { background: var(--border); color: var(--forest); }
+.spin-btn:active { background: var(--mint); }
+.spin-val {
+  font-size: 13px; font-weight: 600; color: var(--text-1);
+  min-width: 26px; text-align: center; font-variant-numeric: tabular-nums;
+}
+
+.add-btn {
+  height: 32px; padding: 0 13px; border-radius: var(--radius-md);
+  border: 1.5px solid var(--forest); background: var(--mint-soft); color: var(--forest);
+  font-size: 12.5px; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; gap: 5px;
+  transition: all 0.14s; white-space: nowrap; flex-shrink: 0;
+}
+.add-btn:hover { background: var(--forest); color: #fff; box-shadow: 0 2px 8px rgba(26,71,42,0.22); }
+.add-btn:active { transform: scale(0.97); }
+.add-btn.added { background: var(--forest); color: #fff; }
+
+/* ─── CART ─── */
+.cart-topbar {
+  background: var(--bg-card); border-bottom: 1px solid var(--border);
+  padding: 12px 16px; display: flex; align-items: center; gap: 12px;
+  position: sticky; top: var(--tab-h); z-index: 80;
+}
+.cart-topbar-label { font-size: 13px; color: var(--text-2); flex: 1; font-weight: 500; }
+
+.clear-btn {
+  height: 34px; padding: 0 13px; border-radius: var(--radius-md);
+  border: 1.5px solid var(--border); background: var(--bg-card);
+  color: var(--text-2); font-size: 12px; font-weight: 500; cursor: pointer;
+  display: flex; align-items: center; gap: 5px; transition: all 0.14s;
+}
+.clear-btn:hover { border-color: var(--danger); color: var(--danger); background: var(--danger-light); }
+
+.cart-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.cart-item {
+  background: var(--bg-card); border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg); padding: 12px 14px;
+  display: flex; align-items: center; gap: 10px;
+  transition: box-shadow 0.15s;
+}
+.cart-item:hover { box-shadow: var(--shadow-sm); }
+.ci-info { flex: 1; min-width: 0; }
+.ci-name { font-size: 13.5px; font-weight: 500; color: var(--text-1); line-height: 1.3; }
+.ci-sub  { font-size: 11px; color: var(--text-3); margin-top: 3px; font-family: var(--font-mono); }
+
+.ci-qty {
+  display: flex; align-items: center; gap: 0;
+  background: var(--bg-soft); border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); overflow: hidden;
+}
+.cq-btn {
+  width: 30px; height: 30px; border: none; background: none;
+  color: var(--text-2); font-size: 17px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.12s, color 0.12s;
+}
+.cq-btn:hover { background: var(--border); color: var(--forest); }
+.cq-num { font-size: 14px; font-weight: 700; color: var(--text-1); min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+
+.ci-line { font-size: 15px; font-weight: 700; color: var(--forest); min-width: 82px; text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.rm-btn {
+  width: 30px; height: 30px; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+  background: none; color: var(--text-3); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: all 0.14s;
+}
+.rm-btn:hover { border-color: var(--danger); color: var(--danger); background: var(--danger-light); }
+
+/* ─── STATS ─── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px; margin-bottom: 16px;
+}
+.stat {
+  background: var(--bg-card); border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg); padding: 14px 12px; text-align: center;
+  transition: box-shadow 0.15s;
+}
+.stat:hover { box-shadow: var(--shadow-sm); }
+.stat-l { font-size: 10px; color: var(--text-3); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 4px; font-weight: 600; }
+.stat-v { font-size: 20px; font-weight: 700; color: var(--text-1); font-variant-numeric: tabular-nums; line-height: 1; }
+.stat-v.green  { color: var(--forest); }
+.stat-v.amber  { color: var(--amber); }
+
+/* ─── SUMMARY CARD ─── */
+.summary-card {
+  background: var(--bg-card); border: 1.5px solid var(--border);
+  border-radius: var(--radius-xl); padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.sum-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--border);
+}
+.sum-header-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--forest), var(--forest-mid));
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.sum-header-icon i { font-size: 17px; color: #fff; }
+.sum-header-text {}
+.sum-title { font-size: 13px; font-weight: 700; color: var(--text-1); }
+.sum-desig { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+
+.sum-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; }
+.sum-row + .sum-row { border-top: 1px dashed var(--border); }
+.sum-label { font-size: 13px; color: var(--text-2); }
+.sum-val   { font-size: 13.5px; font-weight: 600; color: var(--text-1); font-variant-numeric: tabular-nums; }
+
+.sum-divider { height: 1px; background: var(--border); margin: 4px 0; }
+
+.sum-total-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0 0; }
+.sum-total-label { font-size: 15px; font-weight: 700; color: var(--text-1); }
+.sum-total-val   { font-size: 22px; font-weight: 700; color: var(--forest); font-variant-numeric: tabular-nums; }
+
+.delivery-badge {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 13px; border-radius: var(--radius-md);
+  font-size: 12px; font-weight: 500; margin-top: 14px;
+}
+.delivery-badge i { font-size: 15px; flex-shrink: 0; }
+.delivery-badge.free  { background: var(--mint); color: #065f46; border: 1px solid #86efac; }
+.delivery-badge.paid  { background: var(--amber-light); color: #92400e; border: 1px solid #fcd34d; }
+
+/* ─── FOOTER ─── */
+.footer {
+  text-align: center; font-size: 11px; color: var(--text-3);
+  padding: 18px 16px; border-top: 1px solid var(--border);
+  background: var(--bg-card); line-height: 2;
+  margin-top: auto;
+}
+.footer strong { color: var(--forest); font-weight: 600; }
+
+/* ─── PRINT SHARE BUTTON ─── */
+.share-btn {
+  height: 34px; padding: 0 13px; border-radius: var(--radius-md);
+  border: 1.5px solid var(--forest-light); background: var(--mint-soft); color: var(--forest);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; gap: 5px; transition: all 0.14s;
+}
+.share-btn:hover { background: var(--forest); color: #fff; border-color: var(--forest); }
+
+/* ─── RESPONSIVE: TABLET & LAPTOP ─── */
+@media (min-width: 600px) {
+  .header { padding: 2rem 2rem 1.75rem; }
+  .ctrl { padding: 16px 20px; }
+  .main { padding: 20px; max-width: 1000px; margin: 0 auto; width: 100%; }
+  .prod-row { padding: 14px 18px; }
+  .cart-topbar { padding: 14px 20px; }
+  .cart-items { gap: 10px; }
+  .stats-grid { gap: 12px; }
+  .summary-card { padding: 24px; }
+  .stat-v { font-size: 22px; }
+}
+
+@media (min-width: 900px) {
+  :root { --header-h: 148px; --tab-h: 60px; }
+  .header-logo { font-size: 38px; }
+  .main { padding: 24px 20px; }
+  .ctrl { padding: 16px 20px; max-width: 100%; }
+  /* Side-by-side cart layout */
+  .cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+    align-items: start;
+  }
+  .cart-items { margin-bottom: 0; }
+  .summary-sticky { position: sticky; top: calc(var(--tab-h) + 60px); }
+}
+
+/* ─── MOBILE TWEAKS ─── */
+@media (max-width: 480px) {
+  .prod-row { padding: 10px 12px; gap: 8px; }
+  .prod-name { font-size: 13px; }
+  .my-price { font-size: 15px; }
+  .qty-spin, .ci-qty { }
+  .spin-btn, .cq-btn { width: 28px; height: 28px; }
+  .add-btn { height: 30px; padding: 0 10px; font-size: 12px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .ci-line { min-width: 70px; font-size: 14px; }
+  .sum-total-val { font-size: 20px; }
+  .ctrl { gap: 8px; }
+  .cg-desig, .cg-srch, .cg-cat { flex: 1 1 100%; }
+  .tog { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 360px) {
+  .header-logo { font-size: 24px; }
+  .my-price { font-size: 14px; }
+  .qty-add-group { gap: 5px; }
+}
+
+/* ─── PRINT ─── */
+@media print {
+  .tabs, .ctrl, .cart-topbar, .add-btn, .rm-btn, .cq-btn, .spin-btn, .share-btn, .clear-btn { display: none !important; }
+  .section { display: flex !important; }
+  body { background: white; }
+  .prod-row, .cart-item { break-inside: avoid; }
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.prod-row, .cart-item, .stat, .summary-card {
+  animation: fadeUp 0.22s ease both;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-eyebrow">Herbalife International India · Associate Price List</div>
+      <div class="header-logo">Nutri<em>Zone</em></div>
+      <div class="header-sub">Price Generator &nbsp;·&nbsp; Effective 15th April 2026</div>
+      <div style="display:flex;justify-content:center;margin-top:10px;">
+        <div class="header-credit">
+          <div class="header-credit-dot"></div>
+          <span class="header-credit-text">Designed by</span>
+          <span class="header-credit-name">Kshitij Dwivedi</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tabs" role="tablist">
+    <button class="tab active" onclick="switchTab('browse')" id="tab-browse" role="tab" aria-selected="true" aria-controls="sec-browse">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      Browse &amp; Add
+    </button>
+    <button class="tab" onclick="switchTab('cart')" id="tab-cart" role="tab" aria-selected="false" aria-controls="sec-cart">
+      <i class="ti ti-shopping-cart" aria-hidden="true"></i>
+      My Price List
+      <span class="tab-badge" id="cart-badge" aria-live="polite"></span>
+    </button>
+  </nav>
+
+  <!-- BROWSE SECTION -->
+  <section id="sec-browse" class="section active" role="tabpanel">
+    <div class="ctrl">
+      <div class="cg cg-desig">
+        <label for="desig">Designation</label>
+        <select id="desig" onchange="renderBrowse()">
+          <option value="">— Select Designation —</option>
+          <option value="s25">Associates (25%)</option>
+          <option value="s35">Senior Consultant (35%)</option>
+          <option value="s42">Qualified Producer / Success Builder (42%)</option>
+          <option value="s50">Supervisor (50%)</option>
+        </select>
+      </div>
+      <div class="cg cg-srch">
+        <label for="srch">Search</label>
+        <input type="search" id="srch" placeholder="Name or product code…" oninput="renderBrowse()" autocomplete="off" />
+      </div>
+      <div class="cg cg-cat">
+        <label for="catf">Category</label>
+        <select id="catf" onchange="renderBrowse()">
+          <option value="">All Categories</option>
+        </select>
+      </div>
+      <button class="tog" id="custTog" onclick="toggleCust()" aria-pressed="false">
+        <span class="tog-pip"></span>
+        Show Retail Price
+      </button>
+    </div>
+    <div class="main" id="browseMain"></div>
+  </section>
+
+  <!-- CART SECTION -->
+  <section id="sec-cart" class="section" role="tabpanel">
+    <div class="cart-topbar">
+      <span class="cart-topbar-label" id="cartTopLabel">Add products from Browse tab</span>
+      <button class="share-btn" onclick="window.print()" aria-label="Print price list">
+        <i class="ti ti-printer" style="font-size:14px" aria-hidden="true"></i> Print
+      </button>
+      <button class="clear-btn" onclick="clearCart()" aria-label="Clear all items">
+        <i class="ti ti-trash" style="font-size:13px" aria-hidden="true"></i> Clear
+      </button>
+    </div>
+    <div class="main" id="cartMain"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    All prices inclusive of GST &nbsp;·&nbsp; Herbalife International India Pvt. Ltd., Bengaluru &nbsp;·&nbsp; 1800-102-2444<br>
+    Crafted by <strong>Kshitij Dwivedi</strong>
+  </footer>
+
+</div>
+
+<!-- ═══════════════════════════════════════ SCRIPT ═══════════════════════════════════════ -->
+<script>
+
+const PRODUCTS = [
+  // PDF columns: MRP | Retail | EarnBase(skip) | 25%(s25) | 35%(s35) | 42%(s42) | 50%(s50)
+  // Weight Management — Formula 1 500gms: 2179|2075|1776|1713|1526|1396|1246
+  {code:'1247',name:'Formula 1 Shake - Vanilla 500gms',cat:'Weight Management',vp:21.75,mrp:2179,retail:2075,s25:1713,s35:1526,s42:1396,s50:1246},
+  {code:'1248',name:'Formula 1 Shake - Chocolate 500gms',cat:'Weight Management',vp:21.75,mrp:2179,retail:2075,s25:1713,s35:1526,s42:1396,s50:1246},
+  {code:'1249',name:'Formula 1 Shake - Mango 500gms',cat:'Weight Management',vp:21.75,mrp:2179,retail:2075,s25:1713,s35:1526,s42:1396,s50:1246},
+  {code:'1269',name:'Formula 1 Shake - Orange Cream 500gms',cat:'Weight Management',vp:21.75,mrp:2179,retail:2075,s25:1713,s35:1526,s42:1396,s50:1246},
+  {code:'1239',name:'Formula 1 Shake - Strawberry 500gms',cat:'Weight Management',vp:21.75,mrp:2179,retail:2075,s25:1713,s35:1526,s42:1396,s50:1246},
+  {code:'4114',name:'Formula 1 Shake - Kulfi 500gms',cat:'Weight Management',vp:21.75,mrp:2179,retail:2075,s25:1713,s35:1526,s42:1396,s50:1246},
+  {code:'082K',name:'Formula 1 Shake - Banana Caramel 500gms',cat:'Weight Management',vp:21.75,mrp:2179,retail:2075,s25:1713,s35:1526,s42:1396,s50:1246},
+  {code:'154K',name:'Formula 1 Shake - Rose Kheer 500gms',cat:'Weight Management',vp:21.75,mrp:2179,retail:2075,s25:1713,s35:1526,s42:1396,s50:1246},
+  {code:'287K',name:'Formula 1 Shake - Paan 500gms',cat:'Weight Management',vp:21.75,mrp:2179,retail:2075,s25:1713,s35:1526,s42:1396,s50:1246},
+  {code:'529K',name:'Formula 1 Shake - Dates Caramel 500gms',cat:'Weight Management',vp:21.75,mrp:2179,retail:2075,s25:1713,s35:1526,s42:1396,s50:1246},
+  // Formula 1 750gms: 3227|3073|2628|2537|2261|2068|1847
+  {code:'406K',name:'Formula 1 Mango 750gms',cat:'Weight Management',vp:32.65,mrp:3227,retail:3073,s25:2537,s35:2261,s42:2068,s50:1847},
+  {code:'407K',name:'Formula 1 Vanilla 750gms',cat:'Weight Management',vp:32.65,mrp:3227,retail:3073,s25:2537,s35:2261,s42:2068,s50:1847},
+  {code:'408K',name:'Formula 1 Rose Kheer 750gms',cat:'Weight Management',vp:32.65,mrp:3227,retail:3073,s25:2537,s35:2261,s42:2068,s50:1847},
+  {code:'409K',name:'Formula 1 Kulfi 750gms',cat:'Weight Management',vp:32.65,mrp:3227,retail:3073,s25:2537,s35:2261,s42:2068,s50:1847},
+  // PPP 200gms: 1295|1233|1054|1018|907|830|741
+  {code:'1233',name:'Personalized Protein Powder 200gms',cat:'Weight Management',vp:11.50,mrp:1295,retail:1233,s25:1018,s35:907,s42:830,s50:741},
+  // PPP 400gms: 2485|2366|2023|1953|1741|1592|1422
+  {code:'1569',name:'Personalized Protein Powder 400gms',cat:'Weight Management',vp:22.50,mrp:2485,retail:2366,s25:1953,s35:1741,s42:1592,s50:1422},
+  // ShakeMate: 653|621|306|572|540|517|491
+  {code:'183K',name:'ShakeMate 500gms',cat:'Weight Management',vp:6.45,mrp:653,retail:621,s25:572,s35:540,s42:517,s50:491},
+  // Eye Health — Ocular Defense: 1927|1835|1570|1515|1350|1234|1103
+  {code:'0064',name:'Ocular Defense',cat:'Eye Health',vp:19.25,mrp:1927,retail:1835,s25:1515,s35:1350,s42:1234,s50:1103},
+  // Men's Health — Male Factor+: 3410|3247|2776|2681|2389|2185|1952
+  {code:'175K',name:'Male Factor +',cat:"Men's Health",vp:34.75,mrp:3410,retail:3247,s25:2681,s35:2389,s42:2185,s50:1952},
+  // Women's Health — Woman's Choice: 1245|1185|1013|978|872|798|712
+  {code:'127K',name:"Woman's Choice",cat:"Women's Health",vp:12.45,mrp:1245,retail:1185,s25:978,s35:872,s42:798,s50:712},
+  // Brain Health — vritilife Brain Health: 1464|1394|1192|1151|1026|938|838
+  {code:'109K',name:'Vritilife Brain Health 60 tablets',cat:'Brain Health',vp:15.10,mrp:1464,retail:1394,s25:1151,s35:1026,s42:938,s50:838},
+  // Skin & Body Care — Facial Cleanser: 1165|987|844|916|816|746|667
+  {code:'275K',name:'Vritilife Facial Cleanser 100ml',cat:'Skin & Body Care',vp:10.40,mrp:1165,retail:987,s25:916,s35:816,s42:746,s50:667},
+  // Facial Toner: 1322|1120|958|1039|926|847|756
+  {code:'315K',name:'Vritilife Facial Toner 100ml',cat:'Skin & Body Care',vp:11.80,mrp:1322,retail:1120,s25:1039,s35:926,s42:847,s50:756},
+  // Facial Serum: 3022|2561|2190|2376|2118|1937|1730
+  {code:'276K',name:'Vritilife Facial Serum 30ml',cat:'Skin & Body Care',vp:27.05,mrp:3022,retail:2561,s25:2376,s35:2118,s42:1937,s50:1730},
+  // Moisturizer: 1473|1248|1067|1158|1032|944|843
+  {code:'277K',name:'Vritilife Moisturizer 100ml',cat:'Skin & Body Care',vp:13.15,mrp:1473,retail:1248,s25:1158,s35:1032,s42:944,s50:843},
+  // HN Skin Booster Orange: 3910|3723|2749|3188|2899|2697|2466
+  {code:'046K',name:'HN Skin Booster Orange 30 Sachets',cat:'Skin & Body Care',vp:38.65,mrp:3910,retail:3723,s25:3188,s35:2899,s42:2697,s50:2466},
+  // HN Skin Booster Canister: 3910|3723|2849|3161|2862|2653|2413
+  {code:'316K',name:'HN Skin Booster Canister',cat:'Skin & Body Care',vp:38.65,mrp:3910,retail:3723,s25:3161,s35:2862,s42:2653,s50:2413},
+  // Immune Health — vritilife Immune: 1528|1455|1245|1201|1070|979|874
+  {code:'115K',name:'Vritilife Immune Health 60 tablets',cat:'Immune Health',vp:15.80,mrp:1528,retail:1455,s25:1201,s35:1070,s42:979,s50:874},
+  // Energy — Afresh group1 (Ginger/Elaichi/Lemon/Peach/Cinnamon/Kahwa): 812|773|662|638|568|520|464
+  {code:'1291',name:'Afresh Energy - Ginger 50gms',cat:'Energy Products',vp:7.80,mrp:812,retail:773,s25:638,s35:568,s42:520,s50:464},
+  {code:'1294',name:'Afresh Energy - Elaichi 50gms',cat:'Energy Products',vp:7.80,mrp:812,retail:773,s25:638,s35:568,s42:520,s50:464},
+  {code:'1295',name:'Afresh Energy - Lemon 50gms',cat:'Energy Products',vp:7.80,mrp:812,retail:773,s25:638,s35:568,s42:520,s50:464},
+  {code:'1296',name:'Afresh Energy - Peach 50gms',cat:'Energy Products',vp:7.80,mrp:812,retail:773,s25:638,s35:568,s42:520,s50:464},
+  {code:'1238',name:'Afresh Energy - Cinnamon 50gms',cat:'Energy Products',vp:7.80,mrp:812,retail:773,s25:638,s35:568,s42:520,s50:464},
+  {code:'230K',name:'Afresh Energy - Kashmiri Kahwa 40gms',cat:'Energy Products',vp:7.80,mrp:812,retail:773,s25:638,s35:568,s42:520,s50:464},
+  // Afresh Tulsi (group2): 812|773|630|646|580|534|481
+  {code:'080K',name:'Afresh Energy - Tulsi Basil 50gms',cat:'Energy Products',vp:7.80,mrp:812,retail:773,s25:646,s35:580,s42:534,s50:481},
+  // Liftoff 30 Sachets: 4119|3922|3354|3238|2886|2639|2357
+  {code:'507K',name:'Liftoff Watermelon 30 Sachets',cat:'Energy Products',vp:38.05,mrp:4119,retail:3922,s25:3238,s35:2886,s42:2639,s50:2357},
+  // Liftoff 10 Sachets: 1401|1334|1140|1101|982|898|802
+  {code:'505K',name:'Liftoff Watermelon 10 Sachets',cat:'Energy Products',vp:12.95,mrp:1401,retail:1334,s25:1101,s35:982,s42:898,s50:802},
+  // Sports — H24 Hydrate: 1636|1558|1134|1338|1219|1136|1041
+  {code:'1458',name:'H24 Hydrate 20 Sachets',cat:'Sports Nutrition',vp:14.05,mrp:1636,retail:1558,s25:1338,s35:1219,s42:1136,s50:1041},
+  // H24 Rebuild: 2616|2491|2035|2081|1868|1718|1547
+  {code:'031K',name:'H24 Rebuild Strength 10 Sachets',cat:'Sports Nutrition',vp:24.70,mrp:2616,retail:2491,s25:2081,s35:1868,s42:1718,s50:1547},
+  // Children's — DinoShake: 1115|1061|908|876|780|714|637
+  {code:'1279',name:'DinoShake Chocolicious 200gms',cat:"Children's Health",vp:9.60,mrp:1115,retail:1061,s25:876,s35:780,s42:714,s50:637},
+  {code:'1236',name:'DinoShake Strawberry 200gms',cat:"Children's Health",vp:9.60,mrp:1115,retail:1061,s25:876,s35:780,s42:714,s50:637},
+  // Digestive — Activated Fiber: 1636|1558|1333|1286|1146|1048|936
+  {code:'1278',name:'Activated Fiber 90 tablets',cat:'Digestive Health',vp:15.75,mrp:1636,retail:1558,s25:1286,s35:1146,s42:1048,s50:936},
+  // Active Fiber Complex: 2559|2437|2084|2012|1793|1640|1465
+  {code:'2865',name:'Active Fiber Complex Unflavoured 200gms',cat:'Digestive Health',vp:22.95,mrp:2559,retail:2437,s25:2012,s35:1793,s42:1640,s50:1465},
+  // Aloe Plus: 1059|1008|863|832|741|678|605
+  {code:'1293',name:'Aloe Plus 60 capsules',cat:'Digestive Health',vp:9.40,mrp:1059,retail:1008,s25:832,s35:741,s42:678,s50:605},
+  // Herbal Aloe Concentrate: 2696|2567|2195|2119|1889|1727|1543
+  {code:'0006',name:'Herbal Aloe Concentrate 500ml',cat:'Digestive Health',vp:24.95,mrp:2696,retail:2567,s25:2119,s35:1889,s42:1727,s50:1543},
+  // Simply Probiotic: 2209|2103|1799|1736|1547|1415|1264
+  {code:'025K',name:'Simply Probiotic 30 Sachets',cat:'Digestive Health',vp:21.95,mrp:2209,retail:2103,s25:1736,s35:1547,s42:1415,s50:1264},
+  // Vritilife Triphala: 1089|1037|887|856|763|698|623
+  {code:'186K',name:'Vritilife Triphala',cat:'Digestive Health',vp:11.25,mrp:1089,retail:1037,s25:856,s35:763,s42:698,s50:623},
+  // Bone & Joint — Calcium: 1203|1145|979|945|842|771|688
+  {code:'0020',name:'Herbalife Calcium Tablets 60 tablets',cat:'Bone & Joint Health',vp:10.25,mrp:1203,retail:1145,s25:945,s35:842,s42:771,s50:688},
+  // Joint Support: 2455|2338|2000|1930|1720|1573|1405
+  {code:'0555',name:'Joint Support 90 tablets',cat:'Bone & Joint Health',vp:20.90,mrp:2455,retail:2338,s25:1930,s35:1720,s42:1573,s50:1405},
+  // Cardiovascular — Niteworks: 7128|6788|5804|5604|4994|4568|4080
+  {code:'2637',name:'Herbalife Niteworks 300gms',cat:'Cardiovascular Health',vp:75.00,mrp:7128,retail:6788,s25:5604,s35:4994,s42:4568,s50:4080},
+  // Herbalifeline: 2667|2540|2172|2097|1869|1709|1527
+  {code:'0065',name:'Herbalifeline 60 softgels',cat:'Cardiovascular Health',vp:25.75,mrp:2667,retail:2540,s25:2097,s35:1869,s42:1709,s50:1527},
+  // Beta Heart: 2242|2135|1576|1828|1663|1547|1414
+  {code:'051K',name:'Beta Heart Vanilla 15 Sachets',cat:'Cardiovascular Health',vp:19.55,mrp:2242,retail:2135,s25:1828,s35:1663,s42:1547,s50:1414},
+  // Enhancers — Multivitamin: 2004|1908|1632|1575|1404|1284|1147
+  {code:'1232',name:'Multivitamin Mineral & Herbal 90 tablets',cat:'Enhancers',vp:19.95,mrp:2004,retail:1908,s25:1575,s35:1404,s42:1284,s50:1147},
+  // Cell Activator: 2215|2109|1804|1741|1551|1419|1267
+  {code:'3123',name:'Cell Activator 60 Tablets',cat:'Enhancers',vp:21.95,mrp:2215,retail:2109,s25:1741,s35:1551,s42:1419,s50:1267},
+  // Cell-U-Loss: 1705|1623|1388|1340|1194|1092|975
+  {code:'0111',name:'Cell-U-Loss Advanced 90 Tablets',cat:'Enhancers',vp:15.75,mrp:1705,retail:1623,s25:1340,s35:1194,s42:1092,s50:975},
+  // Herbal Control: 3433|3269|2796|2699|2405|2199|1965
+  {code:'0077',name:'Herbal Control 90 Tablets',cat:'Enhancers',vp:32.95,mrp:3433,retail:3269,s25:2699,s35:2405,s42:2199,s50:1965},
+  // Sleep Support — Sleep Enhance: 1697|1616|1382|1334|1189|1087|971
+  {code:'426K',name:'Sleep Enhance',cat:'Sleep Support',vp:16.30,mrp:1697,retail:1616,s25:1334,s35:1189,s42:1087,s50:971},
+];
+
+const DESIG_LABEL = {
+  s25:'Associates (25%)',
+  s35:'Senior Consultant (35%)',
+  s42:'QP / Success Builder (42%)',
+  s50:'Supervisor (50%)'
+};
+
+/* Category → icon */
+const CAT_ICONS = {
+  'Weight Management':  'ti-scale',
+  'Eye Health':         'ti-eye',
+  "Men's Health":       'ti-gender-male',
+  "Women's Health":     'ti-gender-female',
+  'Brain Health':       'ti-brain',
+  'Skin & Body Care':   'ti-sparkles',
+  'Immune Health':      'ti-shield-check',
+  'Energy Products':    'ti-bolt',
+  'Sports Nutrition':   'ti-trophy',
+  "Children's Health":  'ti-star',
+  'Digestive Health':   'ti-leaf',
+  'Bone & Joint Health':'ti-activity',
+  'Cardiovascular Health':'ti-heart-rate-monitor',
+  'Enhancers':          'ti-flask',
+  'Sleep Support':      'ti-moon',
+};
+
+let cart      = {};
+let browseQty = {};
+let showCust  = false;
+
+const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+function toggleCust(){
+  showCust = !showCust;
+  const btn = document.getElementById('custTog');
+  btn.classList.toggle('on', showCust);
+  btn.setAttribute('aria-pressed', showCust);
+  renderBrowse();
+}
+
+function switchTab(t){
+  document.querySelectorAll('.tab').forEach(el => {
+    el.classList.remove('active');
+    el.setAttribute('aria-selected','false');
+  });
+  document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  document.getElementById('tab-'+t).setAttribute('aria-selected','true');
+  document.getElementById('sec-'+t).classList.add('active');
+  if(t === 'cart') renderCart();
+}
+
+function getBrowseQty(code){ return browseQty[code] || 1; }
+
+function changeBrowseQty(code, delta){
+  const next = Math.max(1, getBrowseQty(code) + delta);
+  browseQty[code] = next;
+  const el = document.getElementById('bqv-'+code);
+  if(el) el.textContent = next;
+}
+
+function addToCart(code){
+  const qty = getBrowseQty(code);
+  cart[code] = (cart[code] || 0) + qty;
+  browseQty[code] = 1;
+  updateBadge();
+  renderBrowse();
+}
+
+function changeCartQty(code, delta){
+  cart[code] = (cart[code] || 0) + delta;
+  if(cart[code] <= 0) delete cart[code];
+  updateBadge();
+  renderCart();
+}
+
+function removeFromCart(code){
+  delete cart[code];
+  updateBadge();
+  renderCart();
+}
+
+function clearCart(){
+  if(!Object.keys(cart).length) return;
+  cart = {}; browseQty = {};
+  updateBadge();
+  renderCart();
+  renderBrowse();
+}
+
+function updateBadge(){
+  const total = Object.values(cart).reduce((a,b) => a+b, 0);
+  const badge = document.getElementById('cart-badge');
+  badge.textContent = total > 0 ? total : '';
+  badge.classList.toggle('visible', total > 0);
+
+  const lbl = document.getElementById('cartTopLabel');
+  if(lbl){
+    const pc = Object.keys(cart).length;
+    lbl.textContent = total > 0
+      ? `${pc} product${pc>1?'s':''} · ${total} total unit${total>1?'s':''}`
+      : 'Add products from Browse tab';
+  }
+}
+
+function populateCats(){
+  const sel = document.getElementById('catf');
+  [...new Set(PRODUCTS.map(p => p.cat))].sort().forEach(c => {
+    const o = document.createElement('option');
+    o.value = c; o.textContent = c; sel.appendChild(o);
+  });
+}
+
+function renderBrowse(){
+  const key  = document.getElementById('desig').value;
+  const srch = document.getElementById('srch').value.toLowerCase().trim();
+  const catf = document.getElementById('catf').value;
+  const main = document.getElementById('browseMain');
+
+  let filtered = PRODUCTS.filter(p => {
+    const ms = !srch || p.name.toLowerCase().includes(srch) || p.code.toLowerCase().includes(srch);
+    const mc = !catf || p.cat === catf;
+    return ms && mc;
+  });
+
+  if(!filtered.length){
+    main.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon"><i class="ti ti-search-off"></i></div>
+        <div class="empty-title">No products found</div>
+        <div class="empty-sub">Try a different name, code, or category filter.</div>
+      </div>`;
+    return;
+  }
+
+  const cats = [...new Set(PRODUCTS.map(p => p.cat))].sort().filter(c => !catf || c === catf);
+  let html = '';
+
+  cats.forEach(cat => {
+    const prods = filtered.filter(p => p.cat === cat);
+    if(!prods.length) return;
+    const icon = CAT_ICONS[cat] || 'ti-tag';
+
+    html += `<div class="cat-block">
+      <div class="cat-hdr">
+        <div class="cat-icon"><i class="ti ${icon}"></i></div>
+        <span class="cat-title">${cat}</span>
+        <span class="cat-line"></span>
+        <span class="cat-cnt">${prods.length}</span>
+      </div>
+      <div class="prod-list">`;
+
+    prods.forEach(p => {
+      const myP    = key ? p[key] : p.retail;   // If no designation, show Retail Price
+      const custP  = p.retail;                  // Customer price = Retail Price column from PDF
+      const inCart = cart[p.code] || 0;
+      const bqty   = getBrowseQty(p.code);
+      const savePct= myP ? Math.round((p.mrp - myP) / p.mrp * 100) : 0;
+      const priceLabel = key ? '' : '<span style="font-size:10px;color:var(--text-3);font-weight:500;">Retail</span>';
+
+      html += `<div class="prod-row${inCart > 0 ? ' in-cart' : ''}">
+        <div class="prod-info">
+          <div class="prod-name">${p.name}</div>
+          <div class="prod-meta">
+            <span class="badge badge-code">${p.code}</span>
+            <span class="badge badge-vp">VP ${p.vp}</span>
+            ${savePct > 0 ? `<span class="badge badge-save">Save ${savePct}%</span>` : ''}
+            ${inCart > 0 ? `<span class="badge badge-cart"><i class="ti ti-check" style="font-size:9px"></i> ${inCart} in list</span>` : ''}
+          </div>
+        </div>
+        <div class="prod-prices">
+          ${priceLabel}
+          <span class="my-price">${fmt(myP)}</span>
+          ${showCust && key ? `<span class="cust-price">Retail: ${fmt(custP)}</span>` : ''}
+          <span class="mrp-price">MRP ${fmt(p.mrp)}</span>
+        </div>
+        <div class="qty-add-group">
+          <div class="qty-spin">
+            <button class="spin-btn" onclick="changeBrowseQty('${p.code}',-1)" aria-label="Decrease quantity">−</button>
+            <span class="spin-val" id="bqv-${p.code}">${bqty}</span>
+            <button class="spin-btn" onclick="changeBrowseQty('${p.code}',1)" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="add-btn${inCart > 0 ? ' added' : ''}" onclick="addToCart('${p.code}')" aria-label="Add to price list">
+            <i class="ti ti-plus" style="font-size:12px"></i> Add
+          </button>
+        </div>
+      </div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  main.innerHTML = html;
+}
+
+function renderCart(){
+  const key   = document.getElementById('desig').value;
+  const main  = document.getElementById('cartMain');
+  const codes = Object.keys(cart);
+
+  if(!codes.length){
+    main.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon"><i class="ti ti-shopping-cart"></i></div>
+        <div class="empty-title">Your price list is empty</div>
+        <div class="empty-sub">Go to Browse &amp; Add to select products and quantities.</div>
+      </div>`;
+    return;
+  }
+
+  let totalMRP = 0, totalMy = 0, totalVP = 0, totalQty = 0, totalRetail = 0;
+  let itemsHtml = `<div class="cart-items">`;
+
+  codes.forEach(code => {
+    const p = PRODUCTS.find(x => x.code === code);
+    if(!p) return;
+    const qty      = cart[code];
+    const myP      = key ? (p[key] || 0) : p.retail;
+    const lineTotal= myP * qty;
+    const lineMRP  = p.mrp * qty;
+    totalMRP += lineMRP; totalMy += lineTotal;
+    totalVP  += p.vp * qty; totalQty += qty;
+    totalRetail += p.retail * qty;
+
+    itemsHtml += `<div class="cart-item">
+      <div class="ci-info">
+        <div class="ci-name">${p.name}</div>
+        <div class="ci-sub">${p.code} · VP ${p.vp}/unit · ${fmt(myP)}/unit</div>
+      </div>
+      <div class="ci-qty">
+        <button class="cq-btn" onclick="changeCartQty('${code}',-1)" aria-label="Decrease">−</button>
+        <span class="cq-num">${qty}</span>
+        <button class="cq-btn" onclick="changeCartQty('${code}',1)" aria-label="Increase">+</button>
+      </div>
+      <span class="ci-line">${fmt(lineTotal)}</span>
+      <button class="rm-btn" onclick="removeFromCart('${code}')" aria-label="Remove item">
+        <i class="ti ti-x" style="font-size:13px"></i>
+      </button>
+    </div>`;
+  });
+  itemsHtml += '</div>';
+
+  const deliveryFree = totalVP >= 100;
+  const delivery     = deliveryFree ? 0 : 105;
+  const grandTotal   = totalMy + delivery;
+  const saved        = totalMRP - totalMy;
+  const vpNeed       = Math.max(0, 100 - totalVP).toFixed(2);
+  const designLabel  = key ? DESIG_LABEL[key] : 'Retail Price (Customer)';
+
+  const summaryHtml = `
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-l">Products</div>
+        <div class="stat-v">${codes.length}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-l">Total Units</div>
+        <div class="stat-v">${totalQty}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-l">Total VP</div>
+        <div class="stat-v green">${totalVP.toFixed(2)}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-l">You Save</div>
+        <div class="stat-v amber">${fmt(Math.round(saved))}</div>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="sum-header">
+        <div class="sum-header-icon"><i class="ti ti-receipt"></i></div>
+        <div class="sum-header-text">
+          <div class="sum-title">Order Summary</div>
+          <div class="sum-desig">${designLabel}</div>
+        </div>
+      </div>
+
+      <div class="sum-row">
+        <span class="sum-label">MRP Total (${totalQty} units)</span>
+        <span class="sum-val">${fmt(Math.round(totalMRP))}</span>
+      </div>
+      <div class="sum-row">
+        <span class="sum-label">${key ? 'Your price total' : 'Retail price total'}</span>
+        <span class="sum-val" style="color:var(--forest)">${fmt(Math.round(totalMy))}</span>
+      </div>
+      <div class="sum-row">
+        <span class="sum-label">Savings vs MRP</span>
+        <span class="sum-val" style="color:var(--amber)">− ${fmt(Math.round(saved))}</span>
+      </div>
+      ${key ? `<div class="sum-row">
+        <span class="sum-label">Customer price (Retail Price)</span>
+        <span class="sum-val" style="color:#92400e">${fmt(Math.round(totalRetail))}</span>
+      </div>` : ''}
+      <div class="sum-divider"></div>
+      <div class="sum-row">
+        <span class="sum-label">Delivery</span>
+        <span class="sum-val" style="color:${deliveryFree?'var(--forest)':'var(--danger)'}">
+          ${deliveryFree ? 'FREE' : '+ ' + fmt(delivery)}
+        </span>
+      </div>
+      <div class="sum-total-row">
+        <span class="sum-total-label">Grand Total</span>
+        <span class="sum-total-val">${fmt(grandTotal)}</span>
+      </div>
+
+      <div class="delivery-badge ${deliveryFree ? 'free' : 'paid'}">
+        <i class="ti ${deliveryFree ? 'ti-truck' : 'ti-alert-circle'}"></i>
+        <span>${deliveryFree
+          ? `Free delivery unlocked · ${totalVP.toFixed(2)} VP`
+          : `Add ${vpNeed} more VP for free delivery · Current: ${totalVP.toFixed(2)} VP`}</span>
+      </div>
+    </div>`;
+
+  /* On desktop: side-by-side layout */
+  main.innerHTML = `<div class="cart-layout">${itemsHtml}<div class="summary-sticky">${summaryHtml}</div></div>`;
+}
+
+/* ─── INIT ─── */
+populateCats();
+renderBrowse();
+</script>
+</body>
+</html>
